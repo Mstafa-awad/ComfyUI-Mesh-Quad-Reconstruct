@@ -46,15 +46,23 @@ removal.
 
 ## Installation
 
-1. Extract `ComfyUI-Mesh-Quad-Reconstruct` into `ComfyUI/custom_nodes/`.
+1. Clone or extract `ComfyUI-Mesh-Quad-Reconstruct` into `ComfyUI/custom_nodes/`.
 2. If VisualBruno's `ComfyUI-Trellis2` already works, restart ComfyUI. Its
    installed CuMesh backend will be reused automatically.
-3. Otherwise run `Install-Windows.cmd`, then restart ComfyUI.
+3. Otherwise run the platform installer, then restart ComfyUI:
+   - **Windows:** run `Install-Windows.cmd`
+   - **Linux:** activate ComfyUI's Python environment and run:
 
-The manual installer first searches a sibling `ComfyUI-Trellis2/wheels` folder
-for a wheel matching ComfyUI's Python and PyTorch. If none exists, it builds
-VisualBruno/CuMesh from source, which requires Visual Studio C++ Build Tools and
-a compatible CUDA Toolkit.
+     ```bash
+     bash install_linux.sh
+     ```
+
+The installer first searches a sibling `ComfyUI-Trellis2/wheels` folder for a
+wheel matching ComfyUI's Python and PyTorch. If none exists, it clones and
+builds VisualBruno/CuMesh from source (applying CUDA 12/13 CUB and Eigen
+include compatibility fixes automatically). Building from source requires a
+compatible CUDA Toolkit (`nvcc`) plus Visual Studio C++ Build Tools on Windows
+or `build-essential`, `git`, and `ninja-build` on Linux.
 
 ## Resolutions and memory
 
