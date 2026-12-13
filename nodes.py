@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import torch
 
@@ -280,8 +282,13 @@ def _load_cumesh():
     try:
         import cumesh
     except (ImportError, ModuleNotFoundError) as exc:
+        install_hint = (
+            "Run Install-Windows.cmd"
+            if os.name == "nt"
+            else "Run bash install_linux.sh (or python install.py --build-if-needed)"
+        )
         raise RuntimeError(
-            "The VisualBruno CuMesh CUDA backend is missing. Run Install-Windows.cmd, "
+            f"The VisualBruno CuMesh CUDA backend is missing. {install_hint}, "
             "or install the matching cumesh wheel from ComfyUI-Trellis2/wheels."
         ) from exc
     reconstruct = getattr(cumesh.remeshing, "reconstruct_mesh_dc_quad", None)

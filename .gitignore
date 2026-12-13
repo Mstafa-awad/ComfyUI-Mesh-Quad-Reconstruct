@@ -1,0 +1,6 @@
+# Source build workspace for visualbruno/CuMesh
+_build/
+
+# Python bytecode caches
+__pycache__/
+*.py[cod]
